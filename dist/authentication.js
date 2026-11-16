@@ -25,6 +25,19 @@ const createAuthentication = (app) => {
             adminUser: true
         });
     }));
+    passport_1.default.use(new passport_google_oauth20_1.Strategy({
+        clientID, clientSecret, callbackURL,
+        scope: ["email", "profile"],
+        state: true
+    }, async (accessToken, refreshToken, profile, callback) => {
+        const emailAddr = profile.emails?.[0].value ?? "";
+        const customer = await data_1.customer_repository.storeCustomer({
+            name: profile.displayName, email: emailAddr,
+            federatedId: profile.id
+        });
+        const { id, name, email } = customer;
+        return callback(null, { id, name, email });
+    }));
     passport_1.default.serializeUser((user, callback) => {
         callback(null, user.adminUser ? JSON.stringify(user) : user.id);
     });

@@ -6,10 +6,10 @@
             Products
         </button>
 
-        <button
-            <button id="orders_btn" class="btn {{ buttonClass "orders" mode }}"
+        <button id="orders_btn" class="btn {{ buttonClass "orders" mode }}"
             hx-get="/api/orders/table" hx-target="#content"
-            hx-push-url="/admin/orders"
+            hx-push-url="/admin/orders">
+            Orders
         </button>
     </div>
 </swap_wrapper>

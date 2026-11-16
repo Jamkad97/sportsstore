@@ -3,6 +3,7 @@ import { AddressModel, OrderModel, ProductSelectionModel }
     from "../../data/orm/models/order_models";
 import { CustomerModel } from "../../data/orm/models/customer_models";
 import { ProductModel } from "../../data/orm/models";
+import { createCatalogRoutes } from "../catalog";
 export const createAdminOrderRoutes = (router: Router) => {
     router.get("/table", async (req, resp) => {
         const orders = (await OrderModel.findAll({
