@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.AddQueries = AddQueries;
+exports.AddQueries = void 0;
 const models_1 = require("./models");
 const sequelize_1 = require("sequelize");
 function AddQueries(Base) {
@@ -50,3 +50,4 @@ function AddQueries(Base) {
         }
     };
 }
+exports.AddQueries = AddQueries;

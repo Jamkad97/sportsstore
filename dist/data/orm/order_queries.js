@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.AddOrderQueries = AddOrderQueries;
+exports.AddOrderQueries = void 0;
 const order_models_1 = require("./models/order_models");
 const customer_models_1 = require("./models/customer_models");
 const queryConfig = {
@@ -21,3 +21,4 @@ function AddOrderQueries(Base) {
         }
     };
 }
+exports.AddOrderQueries = AddOrderQueries;

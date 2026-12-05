@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.AddOrderStorage = AddOrderStorage;
+exports.AddOrderStorage = void 0;
 const order_models_1 = require("./models/order_models");
 const customer_models_1 = require("./models/customer_models");
 function AddOrderStorage(Base) {
@@ -35,3 +35,4 @@ function AddOrderStorage(Base) {
         }
     };
 }
+exports.AddOrderStorage = AddOrderStorage;

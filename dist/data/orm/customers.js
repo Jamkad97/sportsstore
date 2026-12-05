@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.AddCustomers = AddCustomers;
+exports.AddCustomers = void 0;
 const customer_models_1 = require("./models/customer_models");
 const order_models_1 = require("./models/order_models");
 function AddCustomers(Base) {
@@ -41,3 +41,4 @@ function AddCustomers(Base) {
         }
     };
 }
+exports.AddCustomers = AddCustomers;
