@@ -7,8 +7,8 @@ exports.createAdminRoutes = void 0;
 const express_1 = require("express");
 const admin_catalog_routes_1 = require("./admin_catalog_routes");
 const admin_order_routes_1 = require("./admin_order_routes");
-const passport_1 = __importDefault(require("passport"));
 const config_1 = require("../../config");
+const passport_1 = __importDefault(require("passport"));
 const users = (0, config_1.getConfig)("admin:users", []);
 const createAdminRoutes = (app) => {
     app.use((req, resp, next) => {

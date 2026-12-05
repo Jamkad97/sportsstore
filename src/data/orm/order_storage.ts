@@ -4,14 +4,14 @@ import { AddressModel, OrderModel, ProductSelectionModel }
     from "./models/order_models";
 import { CustomerModel } from "./models/customer_models";
 export function AddOrderStorage<TBase extends
-        Constructor<BaseRepo>>(Base: TBase)  {
+    Constructor<BaseRepo>>(Base: TBase)  {
     return class extends Base {
         storeOrder(order: Order): Promise<Order> {
             return  this.sequelize.transaction(async (transaction) => {
                 const { id, shipped } = order;
                 const [stored] =
                     await OrderModel.upsert({ id, shipped }, {transaction});
-               
+
                 if (order.customer) {
                     const [{id}] = await CustomerModel.findOrCreate({
                         where: { email: order.customer.email},
@@ -21,7 +21,7 @@ export function AddOrderStorage<TBase extends
                     stored.customerId = id;
                 }
                 if (order.address) {
-                   
+
                     const [{id}] = await AddressModel.findOrCreate({
                         where: { ...order.address },
                         defaults: order.address,

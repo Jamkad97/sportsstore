@@ -6,8 +6,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.createOrderRoutes = void 0;
 const validation_1 = require("../data/validation");
 const order_helpers_1 = require("./order_helpers");
-const data_1 = require("../data");
 const passport_1 = __importDefault(require("passport"));
+const data_1 = require("../data");
 const createOrderRoutes = (app) => {
     app.get("/checkout/google", passport_1.default.authenticate("google"));
     app.get("/signin-google", passport_1.default.authenticate("google", { successRedirect: "/checkout", keepSessionInfo: true }));
@@ -18,8 +18,7 @@ const createOrderRoutes = (app) => {
                 address: await validation_1.AddressValidator.validate(await data_1.customer_repository.getCustomerAddress(req.user?.id ?? 0) ?? {})
             };
         }
-        req.session.pageSize =
-            req.session.pageSize ?? req.query.pageSize?.toString() ?? "3";
+        req.session.pageSize = req.session.pageSize ?? req.query.pageSize?.toString() ?? "3";
         resp.render("order_details", {
             order: req.session.orderData,
             page: 1,
@@ -44,8 +43,10 @@ const createOrderRoutes = (app) => {
         }
     });
     app.get("/checkout/:id", (req, resp) => {
-        resp.render("order_complete", { id: req.params.id,
-            pageSize: req.session.pageSize ?? 3 });
+        resp.render("order_complete", {
+            id: req.params.id,
+            pageSize: req.session.pageSize ?? 3
+        });
     });
 };
 exports.createOrderRoutes = createOrderRoutes;

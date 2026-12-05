@@ -7,11 +7,10 @@ export class ValidationStatus {
     setInvalid(newValue: boolean) {
         this.invalid = newValue || this.invalid;
     }
-   
+
     messages: string[] = [];
 }
-export type ValidationRule = (status: ValidationStatus)
-    => void | Promise<void>;
+export type ValidationRule = (status: ValidationStatus) => void | Promise<void>;
 export type ValidationRuleSet<T> = {
     [key in keyof Omit<Required<T>, "id">]: ValidationRule | ValidationRule[];
 }

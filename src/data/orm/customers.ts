@@ -5,7 +5,7 @@ import { BaseRepo, Constructor } from "./core"
 import { CustomerModel } from "./models/customer_models";
 import { AddressModel, OrderModel } from "./models/order_models";
 export function AddCustomers<TBase extends
-        Constructor<BaseRepo>>(Base: TBase)  {
+    Constructor<BaseRepo>>(Base: TBase)  {
     return class extends Base implements CustomerRepository {
         getCustomer(id: number): Promise<Customer | null> {
             return CustomerModel.findByPk(id, {

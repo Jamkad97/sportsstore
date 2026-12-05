@@ -4,14 +4,13 @@
 {{else}}
 <form hx-put="/api/products/{{product.id.value}}">
 {{/if}}
-<form hx-put="/api/products/{{product.id.value}}">
     {{> admin/product_input label="ID" name="id" data=product.id }}
     {{> admin/product_input label="Name" name="name" data=product.name }}
     <div class="mb-2">
         <label>Description</label>
         <textarea name="description"
-            class="form-control">{{ product.description.value }}</textarea>
-        {{> admin/validation_messages product.description }}           
+                  class="form-control">{{ product.description.value }}</textarea>
+        {{> admin/validation_messages product.description }}
     </div>
     {{> admin/product_select label="Category" name="categoryId"
             data=product.categoryId list=categories}}
@@ -21,6 +20,6 @@
     <div>
         <button type="submit" class="btn btn-secondary text-white">Save</button>
         <button class="btn btn-outline-secondary"
-            hx-get="/api/products/table" hx-target="#content">Cancel</button>
+                hx-get="/api/products/table" hx-target="#content">Cancel</button>
     </div>
 </form>

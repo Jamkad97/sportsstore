@@ -6,7 +6,7 @@ import { ProductModel } from ".";
 const primaryKey = {
     id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true }
 };
-   
+
 export const initializeOrderModels = (sequelize: Sequelize) => {
     OrderModel.init({
         ...primaryKey, shipped: DataTypes.BOOLEAN
@@ -27,5 +27,5 @@ export const initializeOrderModels = (sequelize: Sequelize) => {
         { through: "OrderProductJunction",
             foreignKey: "orderId", as: "selections" });
     ProductSelectionModel.belongsTo(ProductModel, { as: "product"});
-    AddressModel.hasMany(OrderModel, { foreignKey: "addressId"});
+    AddressModel.hasMany(OrderModel, {foreignKey: "addressId"});
 }

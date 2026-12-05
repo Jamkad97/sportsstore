@@ -1,8 +1,8 @@
-import { Express, NextFunction, Request, Response, Router } from "express";
-import { createAdminCatalogRoutes } from "./admin_catalog_routes";
-import { createAdminOrderRoutes } from "./admin_order_routes";
+import {Express, NextFunction, Request, Response, Router} from "express";
+import {createAdminCatalogRoutes} from "./admin_catalog_routes";
+import {createAdminOrderRoutes} from "./admin_order_routes";
+import {getConfig} from "../../config";
 import passport from "passport";
-import { getConfig} from "../../config";
 const users: string[] = getConfig("admin:users", []);
 export const createAdminRoutes = (app: Express) => {
     app.use((req, resp, next) => {
@@ -16,7 +16,7 @@ export const createAdminRoutes = (app: Express) => {
     app.get("/admin/google", passport.authenticate("admin-auth"));
     app.get("/auth-signin-google", passport.authenticate("admin-auth", {
         successRedirect: "/admin/products", keepSessionInfo: true
-    }));   
+    }));
     const authCheck = (r: Request) => users.find(u => r.user?.email === u);
     const apiAuth = (req: Request, resp: Response, next: NextFunction) => {
         if (!authCheck(req)) {
@@ -36,18 +36,17 @@ export const createAdminRoutes = (app: Express) => {
         }
         next();
     };
-    app.get("/admin", userAuth, (req, resp) =>
-        resp.redirect("/admin/products"));
+    app.get("/admin", userAuth, (req, resp) => resp.redirect("/admin/products"));
     app.get("/admin/products", userAuth, (req, resp) => {
         resp.locals.content = "/api/products/table";
         resp.render("admin/admin_layout");
-    })
+    });
     app.get("/admin/products/edit/:id", userAuth, (req, resp) => {
         resp.locals.content = `/api/products/edit/${req.params.id}`;
         resp.render("admin/admin_layout");
-    })
+    });
     app.get("/admin/orders", userAuth, (req, resp) => {
         resp.locals.content = "/api/orders/table";
         resp.render("admin/admin_layout");
-    })
+    });
 }

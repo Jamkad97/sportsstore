@@ -11,7 +11,7 @@ const queryConfig: FindOptions<Attributes<OrderModel>> = {
     raw: true, nest: true
 }
 export function AddOrderQueries<TBase
-        extends Constructor<BaseRepo>>(Base: TBase)  {
+    extends Constructor<BaseRepo>>(Base: TBase)  {
     return class extends Base {
         getOrder(id: number) : Promise<Order | null> {
             return OrderModel.findByPk(id, queryConfig);
@@ -20,7 +20,7 @@ export function AddOrderQueries<TBase
             return OrderModel.findAll(
                 excludeShipped ?
                     { ...queryConfig, where: { shipped: false}} : queryConfig
-            )           
+            )
         }
     }
 }

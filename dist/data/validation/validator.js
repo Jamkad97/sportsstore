@@ -1,6 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getData = exports.isValid = exports.Validator = void 0;
+exports.Validator = void 0;
+exports.isValid = isValid;
+exports.getData = getData;
 const validation_types_1 = require("./validation_types");
 class Validator {
     rules;
@@ -42,9 +44,7 @@ function isValid(result) {
     return Object.values(result)
         .every(r => r.isInvalid === false);
 }
-exports.isValid = isValid;
 function getData(result) {
     return Object.fromEntries(Object.entries(result)
         .map(([key, status]) => [key, status.value]));
 }
-exports.getData = getData;

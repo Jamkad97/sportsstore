@@ -10,10 +10,43 @@ const createAdminCatalogRoutes = (router) => {
                 { model: models_1.SupplierModel, as: "supplier" },
                 { model: models_1.CategoryModel, as: "category" }
             ],
-            raw: true,
-            nest: true
+            raw: true, nest: true
         });
         resp.render("admin/product_table", { products });
+    });
+    router.delete("/:id", async (req, resp) => {
+        const id = req.params.id;
+        const count = await models_1.ProductModel.destroy({ where: { id } });
+        if (count == 1) {
+            resp.end();
+        }
+        else {
+            throw Error(`Unexpected deletion count result: ${count}`);
+        }
+    });
+    router.get("/edit/:id", async (req, resp) => {
+        const id = req.params.id;
+        const data = {
+            product: { id: { value: id },
+                ...await validation_1.ProductDTOValidator.validate(await models_1.ProductModel.findByPk(id, { raw: true })) },
+            suppliers: await models_1.SupplierModel.findAll({ raw: true }),
+            categories: await models_1.CategoryModel.findAll({ raw: true })
+        };
+        resp.render("admin/product_editor", data);
+    });
+    router.put("/:id", async (req, resp) => {
+        const validation = await validation_1.ProductDTOValidator.validate(req.body);
+        if ((0, validation_1.isValid)(validation)) {
+            await models_1.ProductModel.update((0, validation_1.getData)(validation), { where: { id: req.params.id } });
+            resp.redirect(303, "/api/products/table");
+        }
+        else {
+            resp.render("admin/product_editor", {
+                product: { id: { value: req.params.id }, ...validation },
+                suppliers: await models_1.SupplierModel.findAll({ raw: true }),
+                categories: await models_1.CategoryModel.findAll({ raw: true })
+            });
+        }
     });
     router.get("/create", async (req, resp) => {
         const data = {
@@ -38,63 +71,6 @@ const createAdminCatalogRoutes = (router) => {
                 create: true
             });
         }
-    });
-    router.get("/edit/:id", async (req, resp) => {
-        const product = await models_1.ProductModel.findByPk(req.params.id, {
-            raw: true
-        });
-        if (product == null) {
-            resp.sendStatus(404);
-            return;
-        }
-        resp.render("admin/product_editor", {
-            product,
-            suppliers: await models_1.SupplierModel.findAll({ raw: true }),
-            categories: await models_1.CategoryModel.findAll({ raw: true }),
-            create: false
-        });
-    });
-    router.get("/edit/:id", async (req, resp) => {
-        console.log("EDIT ROUTE REACHED:", req.params.id);
-        try {
-            const product = await models_1.ProductModel.findByPk(req.params.id, {
-                raw: true
-            });
-            console.log("PRODUCT FOUND:", product);
-            if (product === null) {
-                resp.status(404).send("Product not found");
-                return;
-            }
-            const suppliers = await models_1.SupplierModel.findAll({
-                raw: true
-            });
-            console.log("SUPPLIERS LOADED");
-            const categories = await models_1.CategoryModel.findAll({
-                raw: true
-            });
-            console.log("CATEGORIES LOADED");
-            resp.render("admin/product_editor", {
-                product,
-                suppliers,
-                categories,
-                create: false
-            });
-        }
-        catch (error) {
-            console.error("EDIT PRODUCT ERROR:", error);
-            resp.status(500).send(error instanceof Error
-                ? error.message
-                : String(error));
-        }
-    });
-    router.delete("/:id", async (req, resp) => {
-        const product = await models_1.ProductModel.findByPk(req.params.id);
-        if (product == null) {
-            resp.sendStatus(404);
-            return;
-        }
-        await product.destroy();
-        resp.sendStatus(200);
     });
 };
 exports.createAdminCatalogRoutes = createAdminCatalogRoutes;

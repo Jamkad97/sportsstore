@@ -1,5 +1,6 @@
 import { Product } from "./catalog_models";
 import { Customer } from "./customer_models";
+
 export interface Order {
     id?: number;
     customer?: Customer;
