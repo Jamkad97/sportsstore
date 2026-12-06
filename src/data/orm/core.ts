@@ -27,16 +27,22 @@ export class BaseRepo {
     }
 
     async initModelsAndDatabase(): Promise<void> {
-        initializeModels(this.sequelize);
+    initializeModels(this.sequelize);
 
-        if (config.reset_db) {
-            await this.sequelize.drop();
-            await this.sequelize.sync();
+    if (config.reset_db) {
+        await this.sequelize.drop();
+        await this.sequelize.sync();
+        await this.addSeedData();
+    } else {
+        await this.sequelize.sync();
+
+        const productCount = await ProductModel.count();
+
+        if (productCount === 0) {
             await this.addSeedData();
-        } else {
-            await this.sequelize.sync();
         }
     }
+}
     async addSeedData() {
         const data = JSON.parse(readFileSync(config.seed_file).toString());
         await this.sequelize.transaction(async (transaction) => {

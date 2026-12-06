@@ -36,6 +36,10 @@ class BaseRepo {
         }
         else {
             await this.sequelize.sync();
+            const productCount = await models_1.ProductModel.count();
+            if (productCount === 0) {
+                await this.addSeedData();
+            }
         }
     }
     async addSeedData() {
