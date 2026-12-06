@@ -1,0 +1,1 @@
+{"version":3,"file":"bundle.js","mappings":"AAAAA,SAAAC,iBAAA","sources":["webpack://sportsstore/./src/admin/client.js"],"sourcesContent":["document.addEventListener('DOMContentLoaded', () => {\r\n    // do nothing\r\n})"],"names":["document","addEventListener"],"sourceRoot":""}

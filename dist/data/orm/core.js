@@ -1,7 +1,11 @@
 "use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BaseRepo = void 0;
 const sequelize_1 = require("sequelize");
+const pg_1 = __importDefault(require("pg"));
 const config_1 = require("../../config");
 const models_1 = require("./models");
 const fs_1 = require("fs");
@@ -13,7 +17,8 @@ class BaseRepo {
     sequelize;
     constructor() {
         this.sequelize = new sequelize_1.Sequelize({ ...(0, config_1.getDatabaseSettings)(config.settings),
-            ...logging
+            ...logging,
+            dialectModule: pg_1.default
         });
         this.initModelsAndDatabase();
     }

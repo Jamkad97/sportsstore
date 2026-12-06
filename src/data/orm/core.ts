@@ -1,4 +1,5 @@
 import { Sequelize } from "sequelize";
+import pg from "pg";
 import { getConfig, getDatabaseSettings } from "../../config";
 import { initializeModels, CategoryModel, ProductModel, SupplierModel }
     from "./models";
@@ -12,7 +13,8 @@ export class BaseRepo {
 
     constructor() {
         this.sequelize = new Sequelize({ ...getDatabaseSettings(config.settings),
-            ...logging
+            ...logging,
+            dialectModule: pg
          });
         this.initModelsAndDatabase();
     }
