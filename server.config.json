@@ -60,6 +60,6 @@
     "openauth": {
       "redirectionUrl": "http://localhost:5500/auth-signin-google"
     },
-    "users": ["alice@example.com", "jamisonmkadlec@gmail.com"]
+    "users": ["alice@example.com", "jamisonmkadlec@gmail.com", "marc.hauschildt@gmail.com"]
   }
 }
