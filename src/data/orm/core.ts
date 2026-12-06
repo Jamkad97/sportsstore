@@ -10,16 +10,25 @@ const logging = config.logging
     : { logging: false };
 export class BaseRepo {
     sequelize: Sequelize;
+    private ready: Promise<void>;
 
     constructor() {
-        this.sequelize = new Sequelize({ ...getDatabaseSettings(config.settings),
+        this.sequelize = new Sequelize({
+            ...getDatabaseSettings(config.settings),
             ...logging,
             dialectModule: pg
-         });
-        this.initModelsAndDatabase();
+        });
+
+        this.ready = this.initModelsAndDatabase();
     }
-    async initModelsAndDatabase() : Promise<void> {
+
+    protected async ensureReady(): Promise<void> {
+        await this.ready;
+    }
+
+    async initModelsAndDatabase(): Promise<void> {
         initializeModels(this.sequelize);
+
         if (config.reset_db) {
             await this.sequelize.drop();
             await this.sequelize.sync();

@@ -15,12 +15,17 @@ const logging = config.logging
     : { logging: false };
 class BaseRepo {
     sequelize;
+    ready;
     constructor() {
-        this.sequelize = new sequelize_1.Sequelize({ ...(0, config_1.getDatabaseSettings)(config.settings),
+        this.sequelize = new sequelize_1.Sequelize({
+            ...(0, config_1.getDatabaseSettings)(config.settings),
             ...logging,
             dialectModule: pg_1.default
         });
-        this.initModelsAndDatabase();
+        this.ready = this.initModelsAndDatabase();
+    }
+    async ensureReady() {
+        await this.ready;
     }
     async initModelsAndDatabase() {
         (0, models_1.initializeModels)(this.sequelize);
