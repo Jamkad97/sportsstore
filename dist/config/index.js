@@ -52,18 +52,26 @@ const getDatabaseSettings = (settings = {}) => {
     if (settings.dialect === "sqlite") {
         return { ...settings };
     }
-    const port = Number((0, exports.getSecret)("DB_PORT"));
-    if (Number.isNaN(port)) {
-        throw new Error("Invalid environment variable: DB_PORT must be a number");
+    const host = process.env.DB_HOST || process.env.PGHOST;
+    const database = process.env.DB_DATABASE || process.env.PGDATABASE;
+    const portValue = process.env.DB_PORT || process.env.PGPORT || "5432";
+    const username = process.env.DB_USERNAME || process.env.PGUSER;
+    const password = process.env.DB_PASSWORD || process.env.PGPASSWORD;
+    const useSSL = (process.env.DB_SSL || "true") === "true";
+    if (!host || !database || !username || !password) {
+        throw new Error("Missing PostgreSQL environment variables");
     }
-    const useSSL = (0, exports.getSecret)("DB_SSL") === "true";
+    const port = Number(portValue);
+    if (Number.isNaN(port)) {
+        throw new Error("Database port must be a number");
+    }
     return {
         ...settings,
-        host: (0, exports.getSecret)("DB_HOST"),
-        database: (0, exports.getSecret)("DB_DATABASE"),
+        host,
+        database,
         port,
-        username: (0, exports.getSecret)("DB_USERNAME"),
-        password: (0, exports.getSecret)("DB_PASSWORD"),
+        username,
+        password,
         dialectOptions: {
             ...settings.dialectOptions,
             ssl: useSSL

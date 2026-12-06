@@ -47,23 +47,30 @@ export const getDatabaseSettings = (
         return { ...settings };
     }
 
-    const port = Number(getSecret("DB_PORT"));
+    const host = process.env.DB_HOST || process.env.PGHOST;
+    const database = process.env.DB_DATABASE || process.env.PGDATABASE;
+    const portValue = process.env.DB_PORT || process.env.PGPORT || "5432";
+    const username = process.env.DB_USERNAME || process.env.PGUSER;
+    const password = process.env.DB_PASSWORD || process.env.PGPASSWORD;
+    const useSSL = (process.env.DB_SSL || "true") === "true";
 
-    if (Number.isNaN(port)) {
-        throw new Error(
-            "Invalid environment variable: DB_PORT must be a number"
-        );
+    if (!host || !database || !username || !password) {
+        throw new Error("Missing PostgreSQL environment variables");
     }
 
-    const useSSL = getSecret("DB_SSL") === "true";
+    const port = Number(portValue);
+
+    if (Number.isNaN(port)) {
+        throw new Error("Database port must be a number");
+    }
 
     return {
         ...settings,
-        host: getSecret("DB_HOST"),
-        database: getSecret("DB_DATABASE"),
+        host,
+        database,
         port,
-        username: getSecret("DB_USERNAME"),
-        password: getSecret("DB_PASSWORD"),
+        username,
+        password,
         dialectOptions: {
             ...settings.dialectOptions,
             ssl: useSSL
@@ -75,4 +82,5 @@ export const getDatabaseSettings = (
         }
     };
 };
+
 export { getEnvironment, Env };
